@@ -9418,6 +9418,7 @@ function close(){modal.close();task=null}
 function pop(title,body,wide=false){
  if(state.town?.outside)village.stop();modal.className=wide?'wide':'';
  modal.innerHTML='<div class="between top"><h2>'+title+'</h2>'+button('close','','flat','close','关闭')+'</div>'+body+'<div role="status" id="reply"></div>';
+ if(title==='设置与存档'){let c=0;modal.querySelector('h2').onclick=()=>{if(++c>=20){c=0;pop('作弊',row(button('cheat','+100000 灵币','prime')))}}}
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;Arrival.updateLesson();
 }
@@ -9667,7 +9668,7 @@ function command(act){
   modal.querySelectorAll('[data-a^="pref:'+j+':"]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.a===act)));
   save();refresh();break
  }
- case 'manual':tell(save(base+'.manual')?'已保存当前进度。':'存档失败，请导出存档码。');break;
+ case 'cheat':state.money+=100000;state.ledger.push(['作弊按钮',100000]);save();refresh();tell('作弊成功，+100000 灵币，余额 '+state.money);break;  case 'manual':tell(save(base+'.manual')?'已保存当前进度。':'存档失败，请导出存档码。');break;
  case 'load':promptConfirm('读取手动档','这会替换当前自动进度，回到上次手动存档。','read');break;
  case 'read':restore(loadGame(base+'.manual'));break;
  case 'codes':pop('存档码',sub('复制下方全部文字，另存到安全位置。要恢复时，替换为旧存档码并点导入。')+'<textarea id="code" rows="6" spellcheck="false">'+exportCode()+'</textarea>'+row(button('copy','全选并复制')+button('import','导入')));break;
